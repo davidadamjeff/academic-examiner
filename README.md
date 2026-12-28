@@ -1,28 +1,45 @@
 # Academic Examiner
 
-A Codex skill for reviewing a thesis, dissertation, research proposal or course assignment against its grading criteria. It connects each judgment to a passage in the draft and explains which changes matter most before submission.
+An agent skill for reviewing a thesis, dissertation, research proposal, or course assignment against its assessment criteria. It ties feedback to passages in the draft and prioritizes revisions.
 
 ## Install
 
-To install for your user account on macOS or Linux, run these commands in a terminal with Git installed.
+Choose the setup for your assistant. These commands require Git and assume the destination folder does not already exist. For an existing Git installation, update it with `git pull --ff-only` from that folder.
+
+### Claude Code
 
 ```sh
-mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
-git clone https://github.com/davidadamjeff/academic-examiner.git "${CODEX_HOME:-$HOME/.codex}/skills/academic-examiner"
+mkdir -p "$HOME/.claude/skills"
+git clone https://github.com/davidadamjeff/academic-examiner.git "$HOME/.claude/skills/academic-examiner"
 ```
 
-Start a new Codex conversation and invoke `$academic-examiner`. The skill consists of Markdown instructions and interface metadata. It has no package dependencies.
+Open Claude Code and enter `/academic-examiner`. See the [Claude Code skills guide](https://code.claude.com/docs/en/skills).
+
+### Codex
+
+```sh
+mkdir -p "$HOME/.agents/skills"
+git clone https://github.com/davidadamjeff/academic-examiner.git "$HOME/.agents/skills/academic-examiner"
+```
+
+Start a new Codex conversation and enter `$academic-examiner`. See the [Codex skills guide](https://developers.openai.com/codex/skills).
+
+The skill consists of Markdown instructions and supporting files. It requires no additional packages.
 
 ## Use it
 
-Attach the draft and assignment instructions, or point Codex to the relevant files. Include the grading rubric if available. For a revision review, include the previous version and the feedback you received.
+Attach the draft and assignment instructions, or give your assistant access to the relevant files. Include the grading rubric if available. For a revision review, include the previous version and the feedback you received.
 
 | Mode | Example prompt |
 | --- | --- |
 | Quick review | `$academic-examiner Quickly check my report for missing requirements before I submit it.` |
 | Full assessment | `$academic-examiner Assess my thesis against the attached rubric. What grade does the evidence support? Include questions for my defense.` |
 | Methodology review | `$academic-examiner Can my sampling strategy and analysis answer both research questions? Show me where the design falls short.` |
-| Revision review | `$academic-examiner Compare both drafts with the instructor's comments. Which issues remain unresolved?` |
+| Revision review | `Compare both drafts with the instructor's comments. Which issues remain unresolved?` |
+
+## Try a short example
+
+Give the skill a fictional draft that says, “The interviews show that the training improved retention.” Add a rubric criterion that asks for conclusions supported by the study design. If the interviews only covered participants’ impressions, look for feedback that points to the gap and suggests a conclusion limited to those impressions.
 
 ## What to expect
 
