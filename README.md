@@ -2,6 +2,8 @@
 
 An agent skill for reviewing a thesis, dissertation, research proposal, or course assignment against its assessment criteria. It ties feedback to passages in the draft and prioritizes revisions.
 
+[Try a sample review](#try-a-sample-review) · [Install for Claude Code](#claude-code) · [Install for Codex](#codex)
+
 ## Install
 
 Choose the setup for your assistant. These commands require Git and assume the destination folder does not already exist. For an existing Git installation, update it with `git pull --ff-only` from that folder.
@@ -28,18 +30,39 @@ The skill consists of Markdown instructions and supporting files. It requires no
 
 ## Use it
 
-Attach the draft and assignment instructions, or give your assistant access to the relevant files. Include the grading rubric if available. For a revision review, include the previous version and the feedback you received.
+After invoking the skill in your assistant, use any of the prompts below. Attach the draft and assignment instructions, or give your assistant access to the relevant files. Include the grading rubric if available. For a revision review, include the previous version and the feedback you received.
 
 | Mode | Example prompt |
 | --- | --- |
-| Quick review | `$academic-examiner Quickly check my report for missing requirements before I submit it.` |
-| Full assessment | `$academic-examiner Assess my thesis against the attached rubric. What grade does the evidence support? Include questions for my defense.` |
-| Methodology review | `$academic-examiner Can my sampling strategy and analysis answer both research questions? Show me where the design falls short.` |
+| Quick review | `Quickly check my report for missing requirements before I submit it.` |
+| Full assessment | `Assess my thesis against the attached rubric. What grade does the evidence support? Include questions for my defense.` |
+| Methodology review | `Can my sampling strategy and analysis answer both research questions? Show me where the design falls short.` |
 | Revision review | `Compare both drafts with the instructor's comments. Which issues remain unresolved?` |
 
-## Try a short example
+## Try a sample review
 
-Give the skill a fictional draft that says, “The interviews show that the training improved retention.” Add a rubric criterion that asks for conclusions supported by the study design. If the interviews only covered participants’ impressions, look for feedback that points to the gap and suggests a conclusion limited to those impressions.
+Paste this fictional excerpt after invoking the skill.
+
+> Give me a methodology review. Which sentence should I revise first, and why?
+>
+> **Criterion** — Draw conclusions that the study design can support.
+>
+> **Methods** — I interviewed eight new employees immediately after training. I asked how prepared they felt to handle a complaint.
+>
+> **Findings** — Six said they felt ready. I did not collect follow-up data.
+>
+> **Conclusion** — Training improved employee retention.
+
+### What useful feedback looks like
+
+| Part of the review | Example feedback |
+| --- | --- |
+| Evidence | Six of eight interviewees reported feeling ready immediately after training. |
+| Priority | Revise “Training improved employee retention.” The interviews measured perceived readiness. No one tracked who stayed. |
+| Possible revision | “Six of the eight employees said they felt ready to handle a complaint after training.” |
+| Defense question | What would you need to measure, and what would you compare it with, to make a claim about retention? |
+
+**Try a revision.** Change the conclusion to “Training increased confidence.” Would that fix the problem? Look for a review that asks how confident participants felt *before* training. A single interview after the course cannot establish a change.
 
 ## What to expect
 
@@ -48,3 +71,7 @@ A full review includes a criterion-by-criterion assessment with text evidence, a
 The skill uses the course's own grading rules. If the rubric is missing, it gives a provisional review and identifies what is needed for a grade estimate. An estimate covers only the work available for review. Its predictive accuracy has yet to be established across courses.
 
 The approach draws on the two-stage assessment described in [PEMUTA](https://doi.org/10.26599/AIR.2026.9150013). The [review instructions](SKILL.md), [methodology guide](references/methodology.md) and [revision guide](references/revision-review.md) explain how the skill applies it to coursework.
+
+## Development approach
+
+I used Claude, Claude Code, ChatGPT and Codex to develop this skill. I want students to be able to ask, “Which words in my draft and which part of the rubric justify this feedback?” The [revision guide](references/revision-review.md) carries that question into the next draft.
