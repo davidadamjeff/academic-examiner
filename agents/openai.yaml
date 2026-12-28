@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Examiner"
+  short_description: "Review theses and coursework against grading criteria"
+  default_prompt: "Use $academic-examiner to review my draft against the course rubric and prioritize revisions before submission."
