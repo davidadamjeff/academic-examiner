@@ -1,12 +1,18 @@
 # Academic Examiner
 
-An agent skill for reviewing a thesis, dissertation, research proposal, or course assignment against its assessment criteria. It ties feedback to passages in the draft and prioritizes revisions.
+**Most AI feedback on academic drafts is polite, vague, and too generous.**
+
+Academic Examiner is an agent skill that turns your AI assistant into a rubric-driven reviewer for theses, dissertations, research proposals, and course assignments. Instead of generic praise, it ties every critique to exact passages in your draft, checks whether your conclusions match your methodology, and prioritizes what to fix first.
 
 [Try a sample review](#try-a-sample-review) · [Install for Claude Code](#claude-code) · [Install for Codex](#codex)
 
 ## Install
 
-Choose the setup for your assistant. These commands require Git and assume the destination folder does not already exist. For an existing Git installation, update it with `git pull --ff-only` from that folder.
+**Fastest way:** Ask your AI client to install it for you:
+
+> Install the skill from https://github.com/davidadamjeff/academic-examiner
+
+Or set it up manually with Git (these commands assume the destination folder does not already exist; update an existing clone with `git pull --ff-only`):
 
 ### Claude Code
 
