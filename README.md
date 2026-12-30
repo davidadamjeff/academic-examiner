@@ -4,7 +4,7 @@
 
 Academic Examiner is an agent skill that turns your AI assistant into a rubric-driven reviewer for theses, dissertations, research proposals, and course assignments. Instead of generic praise, it ties every critique to exact passages in your draft, checks whether your conclusions match your methodology, and prioritizes what to fix first.
 
-[Try a sample review](#try-a-sample-review) · [Install for Claude Code](#claude-code) · [Install for Codex](#codex)
+[Try a sample review](#try-a-sample-review) · [Install for Claude Code](#claude-code) · [Install for Codex](#codex) · [Install for Antigravity](#antigravity)
 
 ## Install
 
@@ -31,6 +31,15 @@ git clone https://github.com/davidadamjeff/academic-examiner.git "$HOME/.agents/
 ```
 
 Start a new Codex conversation and enter `$academic-examiner`. See the [Codex skills guide](https://developers.openai.com/codex/skills).
+
+### Antigravity
+
+```sh
+mkdir -p "$HOME/.gemini/config/skills"
+git clone https://github.com/davidadamjeff/academic-examiner.git "$HOME/.gemini/config/skills/academic-examiner"
+```
+
+Start a new Antigravity conversation and ask it to run `academic-examiner` on your draft and course criteria.
 
 The skill consists of Markdown instructions and supporting files. It requires no additional packages.
 
@@ -74,10 +83,14 @@ Paste this fictional excerpt after invoking the skill.
 
 A full review includes a criterion-by-criterion assessment with text evidence, a prioritized revision plan and oral defense questions. Reviews are read-only by default and written in English unless you request another language.
 
-The skill uses the course's own grading rules. If the rubric is missing, it gives a provisional review and identifies what is needed for a grade estimate. An estimate covers only the work available for review. Its predictive accuracy has yet to be established across courses.
+The skill uses the course's own grading rules and calibrates its revision plan to the actual scale—including pass/fail courses, where it separates binding pass requirements from optional polish to help avoid unnecessary rework. If the rubric is missing, it gives a provisional review and identifies what is needed for a grade estimate. An estimate covers only the work available for review. Its predictive accuracy has yet to be established across courses.
 
 The approach draws on the two-stage assessment described in [PEMUTA](https://doi.org/10.26599/AIR.2026.9150013). The [review instructions](SKILL.md), [methodology guide](references/methodology.md) and [revision guide](references/revision-review.md) explain how the skill applies it to coursework.
 
+## Optional: Independent second opinion
+
+For high-stakes drafts or a blind second opinion from a different model family, `academic-examiner` pairs with [`cross-agent`](https://github.com/davidadamjeff/cross-agent). Your local assistant checks files, layout, and original sources while sending a de-identified text packet to another subscribed CLI (Claude Code, Codex, or Antigravity) without sharing its own conclusions first.
+
 ## Development approach
 
-I used Claude, Claude Code, ChatGPT and Codex to develop this skill. I want students to be able to ask, “Which words in my draft and which part of the rubric justify this feedback?” The [revision guide](references/revision-review.md) carries that question into the next draft.
+I used Claude, Claude Code, ChatGPT, Codex, and Antigravity (Gemini) to develop and test this skill. I want students to be able to ask, “Which words in my draft and which part of the rubric justify this feedback?” The [revision guide](references/revision-review.md) carries that question into the next draft.
