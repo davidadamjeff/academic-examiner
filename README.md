@@ -94,3 +94,5 @@ For high-stakes drafts or a blind second opinion from a different model family, 
 ## Development approach
 
 I used Claude, Claude Code, ChatGPT, Codex, and Antigravity (Gemini) to develop and test this skill. I want students to be able to ask, “Which words in my draft and which part of the rubric justify this feedback?” The [revision guide](references/revision-review.md) carries that question into the next draft.
+
+Changes are listed in the [changelog](CHANGELOG.md).
